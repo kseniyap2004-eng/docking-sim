@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Симулятор стыковки</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="scene-container"></div>
+
+    <div id="telemetry" class="hidden">
+      <div class="tel-item"><span class="tel-label">Дистанция</span><span id="tel-distance">0.0</span></div>
+      <div class="tel-item"><span class="tel-label">Скорость</span><span id="tel-speed">0.00</span></div>
+      <div class="tel-item"><span class="tel-label">Угол</span><span id="tel-angle">0.0°</span></div>
+      <div class="tel-item"><span class="tel-label">Топливо</span><span id="tel-fuel">100%</span></div>
+    </div>
+
+    <div id="warning" class="hidden">ОПАСНАЯ СКОРОСТЬ СБЛИЖЕНИЯ!</div>
+
+    <div id="touch-controls" class="hidden">
+      <div class="pad pad-move">
+        <button class="tbtn" data-action="forward">▲</button>
+        <div class="pad-row">
+          <button class="tbtn" data-action="left">◀</button>
+          <button class="tbtn" data-action="back">▼</button>
+          <button class="tbtn" data-action="right">▶</button>
+        </div>
+      </div>
+      <div class="pad pad-rotate">
+        <div class="pad-row">
+          <button class="tbtn" data-action="yaw-left">⟲</button>
+          <button class="tbtn" data-action="pitch-up">⤒</button>
+          <button class="tbtn" data-action="pitch-down">⤓</button>
+          <button class="tbtn" data-action="yaw-right">⟳</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="menu" class="overlay">
+      <h1>СИМУЛЯТОР СТЫКОВКИ</h1>
+      <p class="subtitle">Учебная упрощённая модель ближнего участка</p>
+      <p class="level-label">Выберите уровень сложности:</p>
+      <div class="level-buttons">
+        <button class="big-btn level-btn" data-level="easy">Лёгкий</button>
+        <button class="big-btn level-btn" data-level="medium">Средний</button>
+        <button class="big-btn level-btn" data-level="hard">Сложный</button>
+      </div>
+      <div class="hint">
+        W/S — тяга вперёд/назад · A/D — боком · Q/E — поворот · R/F — тангаж
+      </div>
+    </div>
+
+    <div id="result" class="overlay hidden">
+      <h2 id="result-title">РЕЗУЛЬТАТ</h2>
+      <p id="result-text"></p>
+      <button id="btn-restart" class="big-btn">Заново</button>
+      <button id="btn-menu" class="big-btn secondary">В меню</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
